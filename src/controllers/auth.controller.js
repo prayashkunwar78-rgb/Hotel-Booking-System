@@ -1,4 +1,5 @@
 const User = require("../models/user.model");
+const generateToken = require("../utils/generateToken");
 
 // =========================================
 // Register User
@@ -76,7 +77,7 @@ const loginUser = async (req, res) => {
       });
     }
 
-    // Find user
+    // Find user by email
     const user = await User.findOne({ email });
 
     if (!user) {
@@ -96,9 +97,13 @@ const loginUser = async (req, res) => {
       });
     }
 
+    // Generate JWT Token
+    const token = generateToken(user._id);
+
     return res.status(200).json({
       success: true,
       message: "Login successful.",
+      token: token,
       data: {
         id: user._id,
         fullName: user.fullName,
@@ -113,8 +118,8 @@ const loginUser = async (req, res) => {
     console.error("Login Error:", error);
 
     return res.status(500).json({
-        success: false,
-        message: "Internal Server Error",
+      success: false,
+      message: "Internal Server Error",
     });
   }
 };
