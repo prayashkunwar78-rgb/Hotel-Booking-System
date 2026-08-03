@@ -103,7 +103,7 @@ const loginUser = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Login successful.",
-      token: token,
+      token,
       data: {
         id: user._id,
         fullName: user.fullName,
@@ -125,9 +125,30 @@ const loginUser = async (req, res) => {
 };
 
 // =========================================
+// Get Logged In User
+// =========================================
+const getMe = async (req, res) => {
+  try {
+    return res.status(200).json({
+      success: true,
+      message: "User profile fetched successfully.",
+      data: req.user,
+    });
+  } catch (error) {
+    console.error("Get Me Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+    });
+  }
+};
+
+// =========================================
 // Export Controllers
 // =========================================
 module.exports = {
   registerUser,
   loginUser,
+  getMe,
 };
