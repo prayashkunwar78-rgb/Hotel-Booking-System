@@ -41,12 +41,13 @@ export const AuthProvider = ({ children }) => {
   return (
     <AuthContext.Provider
       value={{
-        token,
-        user,
-        login,
-        logout,
-        err,
-      }}
+  token,
+  user,
+  loading,
+  login,
+  logout,
+  err,
+}}
     >
       {children}
     </AuthContext.Provider>

@@ -1,80 +1,81 @@
-import { React, useEffect, useState } from "react";
+import React, { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { TiThMenu } from "react-icons/ti";
 import { ImCross } from "react-icons/im";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
+
+  const navLinkClass = ({ isActive }) =>
+    isActive
+      ? "text-[#A93100] font-semibold"
+      : "text-[#7F8590] hover:text-[#A93100] transition";
+
   return (
-    <nav className="sticky bg-[#c6c4c4]  top-0 left-0 w-full z-50 flex justify-between items-center px-8 md:px-16 mx-auto py-4 transition-all duration-300">
-      <div className="text-[#ad4a07] text-3xl font-bold">LUXE Stay</div>
-      <div className="hidden lg:flex gap-4 items-center  text-lg">
-        <NavLink
-          to="/"
-          className={({ isActive }) =>
-            isActive ? "text-[#ad4a07]" : "text-[#7F8590]"
-          }
-        >
-          Home
-        </NavLink>
-        <NavLink
-          to="/destination"
-          className={({ isActive }) =>
-            isActive ? "text-[#ad4a07]" : "text-[#7F8590]"
-          }
-        >
-          Destination
-        </NavLink>
-
-        <NavLink
-          to="/about"
-          className={({ isActive }) =>
-            isActive ? "text-[#ad4a07]" : "text-[#7F8590]"
-          }
-        >
-          About
-        </NavLink>
-      </div>
-      <div className="hidden lg:flex gap-4 items-center text-white">
-        {/* <Link to="/register" className="bg-blue-200 rounded-2xl w-18 p-2">
-          Register
-        </Link> */}
-        <Link
-          to="/login"
-          className="bg-[#A93100] text-center rounded-2xl px-4 py-2"
-        >
-          Login
+    <nav className="sticky top-0 left-0 z-50 w-full bg-[#c6c4c4] shadow-md">
+      <div className="max-w-7xl mx-auto flex justify-between items-center px-8 md:px-16 py-4">
+        {/* Logo */}
+        <Link to="/" className="text-3xl font-bold text-[#A93100]">
+          LUXE Stay
         </Link>
-      </div>
-      <div className="lg:hidden">
-        {isMenuOpen ? (
-          <ImCross className="text-2xl text-[#ad4a07]" onClick={toggleMenu} />
-        ) : (
-          <TiThMenu className="text-2xl text-[#ad4a07]" onClick={toggleMenu} />
-        )}
+
+        {/* Desktop Menu */}
+        <div className="hidden lg:flex items-center gap-6 text-lg">
+          <NavLink to="/" className={navLinkClass}>
+            Home
+          </NavLink>
+
+          <NavLink to="/destination" className={navLinkClass}>
+            Destination
+          </NavLink>
+
+          <NavLink to="/about" className={navLinkClass}>
+            About
+          </NavLink>
+
+          <NavLink to="/hotels" className={navLinkClass}>
+            Hotels
+          </NavLink>
+        </div>
+
+        {/* Desktop Login */}
+        <div className="hidden lg:block">
+          <Link
+            to="/login"
+            className="bg-[#A93100] text-white px-5 py-2 rounded-xl hover:bg-[#8d2900] transition"
+          >
+            Login
+          </Link>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={toggleMenu}
+          className="lg:hidden text-2xl text-[#A93100]"
+        >
+          {isMenuOpen ? <ImCross /> : <TiThMenu />}
+        </button>
       </div>
 
-      {/* mobile responsive */}
+      {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="lg:hidden absolute top-16 left-0 w-full bg-[#c6c4c4] flex flex-col gap-4 items-center mx-auto py-4 transition-all duration-300">
-          <div className="lg:hidden flex flex-col gap-4 items-center  text-base">
+        <div className="lg:hidden bg-[#c6c4c4] border-t shadow-md">
+          <div className="flex flex-col items-center gap-5 py-6 text-lg">
             <NavLink
               to="/"
-              className={({ isActive }) =>
-                isActive ? "text-[#ad4a07]" : "text-[#7F8590]"
-              }
+              className={navLinkClass}
               onClick={() => setIsMenuOpen(false)}
             >
               Home
             </NavLink>
+
             <NavLink
               to="/destination"
-              className={({ isActive }) =>
-                isActive ? "text-[#ad4a07]" : "text-[#7F8590]"
-              }
+              className={navLinkClass}
               onClick={() => setIsMenuOpen(false)}
             >
               Destination
@@ -82,22 +83,24 @@ function Navbar() {
 
             <NavLink
               to="/about"
-              className={({ isActive }) =>
-                isActive ? "text-[#ad4a07]" : "text-[#7F8590]"
-              }
+              className={navLinkClass}
               onClick={() => setIsMenuOpen(false)}
             >
               About
             </NavLink>
-          </div>
-          <div className="lg:hidden flex gap-4 items-center text-white">
-            {/* <Link to="/register" className="bg-blue-200 rounded-2xl w-18 p-2">
-          Register
-        </Link> */}
+
+            <NavLink
+              to="/hotels"
+              className={navLinkClass}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Hotels
+            </NavLink>
+
             <Link
               to="/login"
               onClick={() => setIsMenuOpen(false)}
-              className="bg-[#A93100] text-center rounded-2xl w-18 p-2"
+              className="bg-[#A93100] text-white px-5 py-2 rounded-xl hover:bg-[#8d2900] transition"
             >
               Login
             </Link>
